@@ -1,34 +1,89 @@
-# Таро · Link Page
+# Таролог Андрей — Link Page
 
 Одностраничный сайт-открытка в стиле Bandlink для личного блога на тему Таро и эзотерики.
 
-## Быстрый старт
+## Структура
 
-Откройте `index.html` в браузере или запустите локальный сервер:
+```
+tarot-linkpage/
+├── index.html      # главная страница
+├── styles.css      # стили
+├── main.js         # логика и анимации
+├── config.js       # имя, bio и ссылки (редактировать здесь)
+├── assets/logo.png # аватар
+├── vercel.json     # конфиг для Vercel
+└── .gitignore
+```
+
+## Локальный запуск
 
 ```bash
 cd tarot-linkpage
 python3 -m http.server 8080
 ```
 
-Затем откройте http://localhost:8080
+Откройте http://localhost:8080
 
-## Настройка
+## Деплой на GitHub
 
-Все тексты и ссылки редактируются в одном файле — **`config.js`**:
+### 1. Создайте репозиторий на GitHub
 
-- `name` — имя на странице
-- `bio` — подзаголовок
-- `links` — кнопки-ссылки на соцсети (Telegram, Instagram и т.д.)
+На [github.com/new](https://github.com/new) создайте пустой репозиторий, например `tarot-linkpage` (без README).
 
-Удалите ненужные пункты из массива `links` или добавьте свои.
+### 2. Загрузите код
 
-## Деплой
+```bash
+cd tarot-linkpage
+git init
+git add .
+git commit -m "Initial commit: tarot link page"
+git branch -M main
+git remote add origin https://github.com/ВАШ_НИК/tarot-linkpage.git
+git push -u origin main
+```
 
-Сайт статический — можно бесплатно разместить на:
+## Деплой на Vercel
 
-- [GitHub Pages](https://pages.github.com/)
-- [Netlify](https://www.netlify.com/)
-- [Vercel](https://vercel.com/)
+### Вариант A — через GitHub (рекомендуется)
 
-Просто загрузите папку `tarot-linkpage` целиком.
+1. Зайдите на [vercel.com](https://vercel.com) и войдите через GitHub.
+2. **Add New Project** → выберите репозиторий `tarot-linkpage`.
+3. Настройки проекта:
+   - **Framework Preset:** Other
+   - **Root Directory:** `.` (корень репозитория)
+   - **Build Command:** оставить пустым
+   - **Output Directory:** `.`
+4. Нажмите **Deploy**.
+
+После деплоя сайт будет доступен по адресу вида `https://tarot-linkpage.vercel.app`.
+
+### Вариант B — через CLI
+
+```bash
+npm i -g vercel
+cd tarot-linkpage
+vercel
+```
+
+Следуйте подсказкам в терминале. Для продакшена:
+
+```bash
+vercel --prod
+```
+
+## Настройка ссылок
+
+Все ссылки редактируются в `config.js`:
+
+```js
+links: [
+  { label: "Telegram-канал", url: "https://t.me/...", icon: "telegram", highlight: true },
+  // ...
+]
+```
+
+## Кастомный домен (Vercel)
+
+1. В проекте Vercel: **Settings → Domains**.
+2. Добавьте свой домен (например `tarologandrey.ru`).
+3. Настройте DNS у регистратора по инструкции Vercel.
